@@ -120,7 +120,7 @@ private func negotiate(_ engine: SFEngine, sink: PackageLineSink) throws {
 struct SFEnginePackageRuntimeTests {
     @Test
     func defaultNetworkMatchesVendoredSnapshot() {
-        #expect(SFEngine.defaultNetworkFileName == "nn-68752b755c93.nnue")
+        #expect(SFEngine.defaultNetworkFileName == "nn-684d0e60e71d.nnue")
     }
 
     @Test

@@ -50,11 +50,10 @@ suspend/resume. Readiness-gated package checks also cover ownership/retry,
 callback-safe stop, terminal stop (including before startup), failed-startup
 recovery, and line-index boundaries for repeated readiness/searches.
 Valid-network tests require the ignored current network under
-`Resources/NNUE`. Previous-layout networks are optional migration fixtures:
-`nn-c9e480e92425.nnue` from the preceding snapshot, SFNNv17
-`nn-252f33942263.nnue`, and the older PSQT network
-`nn-134a887f4c8f.nnue`, when available. Their rejection must not terminate the
-host process; the tests never download an obsolete network.
+`Resources/NNUE`. Earlier network layouts are optional migration fixtures:
+SFNNv18 `nn-c9e480e92425.nnue`, SFNNv17 `nn-252f33942263.nnue`, and the older
+PSQT network `nn-134a887f4c8f.nnue`. Their rejection must leave the host process
+running. The tests use only local copies of these fixtures.
 Their `.enabled` conditions make absent asset-dependent cases visible as skips;
 unconfigured and corrupt-network checks still run without a downloaded model.
 

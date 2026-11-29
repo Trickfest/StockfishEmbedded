@@ -22,7 +22,6 @@
 #include <utility>
 #include <vector>
 
-#include "attacks.h"
 #include "evaluate.h"
 #include "misc.h"
 #include "nnue/network.h"
@@ -176,9 +175,6 @@ class EmbeddedUCISession::Impl {
         // initialize under the same scoped redirect used by the UCI loop.
         StreamRedirector redirect(in, out);
         std::cout << engine_info() << std::endl;
-
-        // Mimic Stockfish's main() setup so evaluation tables and options are ready.
-        Attacks::init();
 
         // Stockfish expects argc/argv through CommandLine; fake them.
         std::vector<std::string> argvStorage = {"stockfish"};

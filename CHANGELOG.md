@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-11-29
+
+### Changed
+
+- Refresh vendored Stockfish to `cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72`,
+  46 commits after the previous snapshot. The update includes search tuning,
+  smaller sliding-attack tables, MultiPV time-management corrections, and
+  stopping active searches before applying UCI option changes.
+- Adopt `nn-684d0e60e71d.nnue` (138,360,528 bytes) as the default. This updates
+  the SFNNv20 weights. Update app resources to use the new default filename.
+- Remove the shim's `Attacks::init()` call to match upstream's compile-time
+  attack table initialization. The Swift and Objective-C APIs are unchanged.
+- Update the default-network regression assertion, setup examples, network
+  provenance, and migration guidance for the new snapshot.
+
 ## [1.15.0] - 2026-11-14
 
 ### Changed

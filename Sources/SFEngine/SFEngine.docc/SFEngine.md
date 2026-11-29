@@ -68,13 +68,13 @@ shown by SwiftChessDemo.
 
 ## Runtime assets
 
-`SFEngine.defaultNetworkFileName` identifies the required network. Keep its
-verified local file accessible and unchanged until the engine stops. On upgrades,
-replace it when the expected filename or format changes. This snapshot uses
-SFNNv20 and cannot reuse networks from earlier architectures. A missing or
-incompatible file reports an `info string StockfishEmbedded error` line; the
-UCI loop is not entered. Legacy Xcode targets have a different,
-embedded-network build path.
+`SFEngine.defaultNetworkFileName` identifies the default network. Version
+1.16.0 defaults to `nn-684d0e60e71d.nnue`, an update to the SFNNv20 weights.
+Bundle the matching file when upgrading and keep it accessible and unchanged
+until the engine stops. The external file loader checks format compatibility.
+If a file is missing or incompatible, startup reports an
+`info string StockfishEmbedded error` line and exits before the UCI loop.
+Legacy Xcode targets embed the default network at build time.
 
 ## Lifecycle and threading
 

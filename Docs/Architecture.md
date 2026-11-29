@@ -21,8 +21,9 @@ CPU core while thinking; that does not mean search is running on the UI thread.
 
 The caller sends `uci`, waits for `uciok`, applies supported options, then sends
 `isready` and waits for `readyok`. A returned `start()` call is not a completed
-handshake. Send one search at a time, and consume its terminal `bestmove` before
-reusing that session for an independent search.
+handshake. Send one search at a time and consume its terminal `bestmove` before
+setting options or starting another search. The vendored engine stops an active
+search before applying `setoption` if a client sends it early.
 
 `stop()` enqueues `stop` and `quit`, closes the input queue to guarantee EOF,
 joins the engine thread, and waits for teardown. It is terminal even before

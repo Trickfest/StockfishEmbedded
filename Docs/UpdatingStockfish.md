@@ -65,8 +65,11 @@ The startup-parity XCTest helps detect initialization drift.
 
 Check `EvalFileDefaultName` in `ThirdParty/Stockfish/src/evaluate.h`. If it
 changes, download/verify the new network and update README, AGENTS,
-Resources/NNUE/README, provenance, and filename-specific regression assertions.
-Never commit the downloaded network or make SwiftPM fetch it during a build.
+Resources/NNUE/README, provenance, DocC, and filename-specific regression
+assertions. Compute the new file's byte count and full SHA-256 for the public
+setup guides. Compare the old and new formats before updating incompatibility
+claims or migration fixtures. Keep downloaded weights outside source releases
+and leave downloads explicit for SwiftPM clients.
 
 Update SwiftChessDemo's resource reference and bundled-network assertion when
 needed. Keep an old local network until consumers no longer reference it, then

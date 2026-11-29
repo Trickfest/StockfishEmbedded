@@ -2,10 +2,10 @@
 
 StockfishEmbedded vendors an exact source snapshot from
 [official Stockfish](https://github.com/official-stockfish/Stockfish) under
-`ThirdParty/Stockfish`:
+`ThirdParty/Stockfish`. Version 1.16.0 pins this upstream commit:
 
 ```text
-1e7e6bdeb97669a950b8e4c063770d135f54f55b
+cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72
 ```
 
 ## Source identity
@@ -17,25 +17,31 @@ case older `git-subtree-split` metadata is not the current source identity.
 These updates retain reviewable vendored snapshots, not the complete upstream
 commit history. Compare actual trees before reporting upstream lag.
 
+The upstream tree ID is `83382a4cde1f41cb41f8f0fb81f8587cf7d114ea`.
+The [upstream comparison](https://github.com/official-stockfish/Stockfish/compare/1e7e6bdeb97669a950b8e4c063770d135f54f55b...cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72)
+covers the 46 commits since the snapshot in 1.15.0.
+
 Upstream Stockfish files are unmodified. The embedded adaptation, stream
 transport, external-network preflight, and lifecycle handling live outside
 that tree, principally in `Sources/SFEngine`.
 
 ## Network identity
 
-This SFNNv20 snapshot expects `nn-68752b755c93.nnue`, 138,360,528 bytes, with
-SHA-256:
+The default SFNNv20 network is `nn-684d0e60e71d.nnue` (138,360,528 bytes).
+Its SHA-256 digest is:
 
 ```text
-68752b755c93e419e714829c4aac1bbd66e9509a96cf175be28a00164b6d7f21
+684d0e60e71dc6a995cc5026fa623d46b96ae52931894609e981914cf3dd3d94
 ```
 
 The file is an ignored local asset, not a package resource. The download helper
 verifies the hash prefix encoded in its filename; the full local gate also
-checks the documented full digest against the file. See
-[network setup](../Resources/NNUE/README.md). The preceding SFNNv18 `nn-c9e480e92425.nnue`, SFNNv17
-`nn-252f33942263.nnue` and older PSQT-layout networks are incompatible with
-this snapshot.
+checks the documented full digest against the file. The 1.15.0 network,
+`nn-68752b755c93.nnue`, has the same SFNNv20 layout and different weights.
+SFNNv18 (`nn-c9e480e92425.nnue`), SFNNv17 (`nn-252f33942263.nnue`), and older
+PSQT-layout networks are incompatible with this snapshot.
+See [the upstream network update](https://github.com/official-stockfish/Stockfish/pull/7353)
+and [network setup](../Resources/NNUE/README.md).
 
 ## Test fixtures and notices
 

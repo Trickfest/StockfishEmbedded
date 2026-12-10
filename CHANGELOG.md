@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-09
+
+### Changed
+
+- Refresh vendored Stockfish to `feb944e2d7a5549e46a7fa741422e2729b4be706`,
+  20 commits after the previous snapshot. The update improves NNUE
+  accumulation, preserves a principal variation on an immediate stop, and
+  corrects MultiPV sorting for decisive tablebase lines.
+- Update the default SFNNv20 network to `nn-6abd563d6cfa.nnue`
+  (138,360,528 bytes). Download the matching network and update the app
+  resource reference when upgrading. The Swift and Objective-C APIs are
+  unchanged.
+
 ## [1.16.0] - 2026-11-29
 
 ### Changed

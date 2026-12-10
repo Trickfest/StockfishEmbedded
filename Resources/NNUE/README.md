@@ -11,7 +11,7 @@ download it. From a repository clone, run:
 Scripts/download-nnue.sh
 ```
 
-The current default is `nn-684d0e60e71d.nnue`. The script reads that name
+The current default is `nn-6abd563d6cfa.nnue`. The script reads that name
 from Stockfish's `EvalFileDefaultName`, downloads the matching network from the
 official Stockfish test server into this directory, and verifies that its
 SHA-256 digest begins with the hash encoded in the filename. Existing files are
@@ -20,7 +20,7 @@ verified before reuse; pass `--force` to download a fresh copy.
 The complete expected SHA-256 value for the current file is:
 
 ```text
-684d0e60e71dc6a995cc5026fa623d46b96ae52931894609e981914cf3dd3d94
+6abd563d6cfaffd0d648c21bfd0417a90984907ea824c45cf21da6d211a708df
 ```
 
 File size: 138,360,528 bytes.
@@ -33,8 +33,8 @@ manage a verified copy in app-owned storage. See the main README's
 Swift initialization steps.
 
 Update the app's resource reference and network together whenever the default
-filename changes. Versions 1.15.0 and 1.16.0 both use SFNNv20. The new file
-contains the weights tuned for 1.16.0, and the two files have different
+filename changes. Versions 1.16.0 and 1.17.0 both use SFNNv20. The new file
+contains the weights tuned for 1.17.0, and the two files have different
 checksums. Startup preflight checks format compatibility for an explicit
 local URL. The download helper checks that you have the exact default file.
 Older layouts such as SFNNv18 (`nn-c9e480e92425.nnue`), SFNNv17
@@ -46,7 +46,7 @@ If you need to download it manually from the repository root:
 ```
 mkdir -p Resources/NNUE
 curl --proto '=https' --tlsv1.2 --location --fail --show-error \
-  https://tests.stockfishchess.org/api/nn/nn-684d0e60e71d.nnue \
-  --output Resources/NNUE/nn-684d0e60e71d.nnue
-shasum -a 256 Resources/NNUE/nn-684d0e60e71d.nnue
+  https://tests.stockfishchess.org/api/nn/nn-6abd563d6cfa.nnue \
+  --output Resources/NNUE/nn-6abd563d6cfa.nnue
+shasum -a 256 Resources/NNUE/nn-6abd563d6cfa.nnue
 ```

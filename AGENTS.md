@@ -100,8 +100,8 @@ entry point. This shim intentionally mimics Stockfish `main()` before calling
 ```
 rg -n 'EvalFileDefaultName|nn-[a-f0-9]+\.nnue' ThirdParty/Stockfish/src
 ```
-The current vendored snapshot is `cc5e425ce9a2ef7b19b7a57d5394b4f5779c5a72`
-and defaults to `nn-684d0e60e71d.nnue` (SFNNv20).
+The current vendored snapshot is `feb944e2d7a5549e46a7fa741422e2729b4be706`
+and defaults to `nn-6abd563d6cfa.nnue` (SFNNv20).
 Download any new required nets into `Resources/NNUE/`,
 delete obsolete local `.nnue` files that are no longer referenced by the
 current Stockfish snapshot, and update this file, `README.md`, and

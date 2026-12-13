@@ -936,6 +936,8 @@
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(inherited)",
 					"-fno-exceptions",
+					"-include",
+					"$(PROJECT_DIR)/Sources/SFEngine/LocalNetwork.hpp",
 					"-Wa,-I$(PROJECT_DIR)/ThirdParty/Stockfish/src",
 					"-Wa,-I$(PROJECT_DIR)/Resources/NNUE",
 				);
@@ -976,6 +978,8 @@
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(inherited)",
 					"-fno-exceptions",
+					"-include",
+					"$(PROJECT_DIR)/Sources/SFEngine/LocalNetwork.hpp",
 					"-Wa,-I$(PROJECT_DIR)/ThirdParty/Stockfish/src",
 					"-Wa,-I$(PROJECT_DIR)/Resources/NNUE",
 				);
@@ -1011,6 +1015,8 @@
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(inherited)",
 					"-fno-exceptions",
+					"-include",
+					"$(PROJECT_DIR)/Sources/SFEngine/LocalNetwork.hpp",
 					"-Wa,-I$(PROJECT_DIR)/ThirdParty/Stockfish/src",
 					"-Wa,-I$(PROJECT_DIR)/Resources/NNUE",
 				);
@@ -1049,6 +1055,8 @@
 				OTHER_CPLUSPLUSFLAGS = (
 					"$(inherited)",
 					"-fno-exceptions",
+					"-include",
+					"$(PROJECT_DIR)/Sources/SFEngine/LocalNetwork.hpp",
 					"-Wa,-I$(PROJECT_DIR)/ThirdParty/Stockfish/src",
 					"-Wa,-I$(PROJECT_DIR)/Resources/NNUE",
 				);

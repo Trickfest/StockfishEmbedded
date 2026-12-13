@@ -121,6 +121,9 @@ final class SFEngineTests: XCTestCase {
         }
 
         XCTAssertTrue(Self.isValidBestmoveToken(result.bestmove), "Unexpected bestmove token: \(result.bestmove)")
+        let replicas = result.transcript.filter { $0.contains("Network replica ") }
+        XCTAssertFalse(replicas.isEmpty)
+        XCTAssertTrue(replicas.allSatisfy { $0.contains(": Local memory.") }, "\(replicas)")
     }
 
     func testContractStartAndStopAreIdempotent() {

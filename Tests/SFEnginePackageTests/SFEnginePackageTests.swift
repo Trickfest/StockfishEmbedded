@@ -378,6 +378,9 @@ struct SFEnginePackageRuntimeTests {
         #expect(evalFileRejected != nil)
         #expect(bestmove != nil)
         #expect(networkLoaded != nil)
+        let replicas = sink.allLines().filter { $0.contains("Network replica ") }
+        #expect(!replicas.isEmpty)
+        #expect(replicas.allSatisfy { $0.contains(": Local memory.") })
     }
 
     @Test(

@@ -23,6 +23,9 @@ in the setup documentation, and runs:
 - The macOS legacy library, Objective-C and Swift CLI smokes, a short soak,
   and the macOS XCTest harness.
 - An iOS Simulator smoke-app build and generic-device Release library build.
+- SwiftPM and legacy search checks for local NNUE replicas, plus scans of
+  the Mac and device libraries for the Unix directory probe. The check is
+  specific to network sharing; it is not a complete privacy report.
 - Nonempty worktree GPL notices and, when the checkout is clean, those notices
   in the committed SwiftPM source archive. The archive check is visibly skipped
   for uncommitted candidates because `archive-source` packages committed HEAD.

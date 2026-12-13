@@ -8,6 +8,8 @@
 // See the LICENSE file for more information.
 //
 
+#include "LocalNetwork.hpp"
+
 // Keep package-specific warning policy outside the vendored Stockfish snapshot.
 // The result is intentionally narrowed to `int` in the upstream implementation.
 #pragma clang diagnostic push

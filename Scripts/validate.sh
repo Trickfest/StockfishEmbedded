@@ -7,6 +7,20 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 Scripts/download-nnue.sh
 
+# A sandbox denial would also produce "Local memory" at runtime. Reject the
+# Unix directory probe in the product itself, even on hosts that deny access.
+check_local_network() {
+  local product="$1" symbols
+  [[ -s "$product" ]] || { echo "Missing engine product: $product" >&2; return 1; }
+  symbols="$(nm -u "$product")"
+  if grep -Eq '(^|[[:space:]])_lstat(\$.*)?$' <<< "$symbols" ||
+    LC_ALL=C grep -aFq '/tmp/stockfish-' "$product"; then
+    echo "Unexpected Stockfish temporary-directory access: $product" >&2
+    return 1
+  fi
+  echo "Verified local NNUE storage: $product"
+}
+
 NNUE_FILE="$(sed -nE 's/^#define[[:space:]]+EvalFileDefaultName[[:space:]]+"([^"]+)".*/\1/p' \
   ThirdParty/Stockfish/src/evaluate.h | head -n 1)"
 NNUE_PATH="Resources/NNUE/$NNUE_FILE"
@@ -72,6 +86,10 @@ for destination in 'platform=macOS,arch=arm64' 'generic/platform=iOS'; do
     build
 done
 
+for config in Release Release-iphoneos; do
+  check_local_network "$CLEAN_PACKAGE_ROOT/.build/xcode-spi/Build/Products/$config/SFEngine.o"
+done
+
 xcodebuild \
   -project StockfishEmbedded.xcodeproj \
   -scheme SFEngine-macOS \
@@ -132,6 +150,9 @@ xcodebuild \
   -derivedDataPath build \
   CODE_SIGNING_ALLOWED=NO \
   build
+
+check_local_network build/Build/Products/Debug/libSFEngine-macOS.a
+check_local_network build/Build/Products/Release-iphoneos/libSFEngine-iOS.a
 
 for license in LICENSE ThirdParty/Stockfish/Copying.txt; do
   if [[ ! -s "$license" ]]; then

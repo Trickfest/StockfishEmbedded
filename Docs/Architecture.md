@@ -67,6 +67,21 @@ it; inclusion in the SwiftUI target is not proof that the app runs a soak.
 The SwiftPM target's explicit NEON compilation configuration is intentional
 and makes it Apple-arm64-only; Intel macOS and x86_64 simulators are unsupported.
 
+### Local network storage
+
+Stockfish normally tries to share the evaluation network between processes
+before falling back to a local copy. An embedded engine needs no shared
+directory, file-descriptor broker, or Unix socket. `LocalNetwork.hpp`
+specializes the NNUE replica constructor to select Stockfish's own aligned
+local allocator directly. This is a build policy, not a new UCI option.
+The network format, preflight, and evaluation code are unchanged.
+
+The legacy Xcode libraries prefix the header for C++ compilation. To keep
+SwiftPM free of unsafe flags, the package compiles the affected upstream
+translation units through the thin includes in `Sources/SFEngine/LocalNetwork`.
+The package's UCI and evaluation shims include the same specialization.
+All units that can instantiate the constructor must see it before first use.
+
 Search limits (`go movetime`, `go depth`, `go nodes`) are not the same as a
 client safety timeout. UCI `stop` is cooperative, not a native thread kill.
 If a client timeout expires, send `stop` and wait for terminal `bestmove` before

@@ -35,34 +35,26 @@ let localBuildDirectory = packageRoot.appendingPathComponent("build").path
 let excludedGeneratedBuild = FileManager.default.fileExists(atPath: localBuildDirectory)
     ? ["build"] : []
 
+// Compile each unit that includes Stockfish's network-replication templates
+// through LocalNetwork.hpp. No unsafe compiler flags in downstream packages.
 let stockfishCoreSources = [
+    "Sources/SFEngine/LocalNetwork",
     "Sources/SFEngine/EmbeddedUCI.cpp",
     "Sources/SFEngine/SFEngine.mm",
     "ThirdParty/Stockfish/src/memory.cpp",
-    "ThirdParty/Stockfish/src/thread.cpp",
-    "ThirdParty/Stockfish/src/timeman.cpp",
     "ThirdParty/Stockfish/src/ucioption.cpp",
     "ThirdParty/Stockfish/src/nnue/network.cpp",
     "ThirdParty/Stockfish/src/nnue/nnue_accumulator.cpp",
     "ThirdParty/Stockfish/src/nnue/features/k32h3.cpp",
     "ThirdParty/Stockfish/src/nnue/features/full_threats.cpp",
     "ThirdParty/Stockfish/src/nnue/features/pp_3wide.cpp",
-    "ThirdParty/Stockfish/src/nnue/nnue_misc.cpp",
     "ThirdParty/Stockfish/src/misc.cpp",
     "ThirdParty/Stockfish/src/bitboard.cpp",
     "ThirdParty/Stockfish/src/attacks.cpp",
-    "ThirdParty/Stockfish/src/score.cpp",
-    "ThirdParty/Stockfish/src/benchmark.cpp",
     "ThirdParty/Stockfish/src/movepick.cpp",
     "ThirdParty/Stockfish/src/tune.cpp",
-    "ThirdParty/Stockfish/src/syzygy/tbprobe.cpp",
     "Sources/SFEngine/StockfishEvaluate.cpp",
-    "ThirdParty/Stockfish/src/search.cpp",
-    "ThirdParty/Stockfish/src/engine.cpp",
     "ThirdParty/Stockfish/src/movegen.cpp",
-    "ThirdParty/Stockfish/src/tt.cpp",
-    "ThirdParty/Stockfish/src/position.cpp",
-    "ThirdParty/Stockfish/src/uci.cpp",
 ]
 
 let package = Package(

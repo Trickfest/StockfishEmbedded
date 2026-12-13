@@ -2,7 +2,7 @@
 
 StockfishEmbedded vendors an exact source snapshot from
 [official Stockfish](https://github.com/official-stockfish/Stockfish) under
-`ThirdParty/Stockfish`. Version 1.17.0 pins this upstream commit:
+`ThirdParty/Stockfish`. Versions 1.17.0 and 1.17.1 pin this upstream commit:
 
 ```text
 feb944e2d7a5549e46a7fa741422e2729b4be706

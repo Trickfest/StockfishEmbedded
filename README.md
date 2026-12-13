@@ -37,7 +37,7 @@ For a manifest-based client, add these entries to its existing manifest:
 dependencies: [
     .package(
         url: "https://github.com/Trickfest/StockfishEmbedded.git",
-        from: "1.17.0"
+        from: "1.17.1"
     ),
 ],
 targets: [
@@ -50,7 +50,7 @@ targets: [
 ]
 ```
 
-This example sets 1.17.0 as the minimum version. Use the network filename and
+This example sets 1.17.1 as the minimum version. Use the network filename and
 setup instructions that match your resolved package version.
 
 ## Quick start with Swift Package Manager
@@ -158,6 +158,10 @@ for format compatibility by Stockfish's parser. Files from SFNNv18, SFNNv17,
 and earlier layouts fail that check. The legacy Xcode static-library targets
 embed the default network at build time. See [network setup](Resources/NNUE/README.md)
 and [legacy integration](PROJECT_INTEGRATION.md).
+
+Starting with 1.17.1, the engine keeps the loaded network in process-local
+memory. It no longer probes a shared temporary directory or opens a local
+socket to share weights with other processes. The 1.17.0 network is unchanged.
 
 ## Lifecycle and threading
 

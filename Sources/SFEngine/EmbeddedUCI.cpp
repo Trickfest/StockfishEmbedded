@@ -11,6 +11,7 @@
 // Minimal shim to run Stockfish's UCI loop against caller-provided streams.
 
 #include "EmbeddedUCI.hpp"
+#include "LocalNetwork.hpp"
 
 #include <filesystem>
 #include <iostream>

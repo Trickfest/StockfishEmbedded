@@ -61,6 +61,12 @@ preflight, source lists, and build definitions. Preserve stream redirection,
 fake argv handling, ownership guards, callback ordering, and suspend/resume.
 The startup-parity XCTest helps detect initialization drift.
 
+Recheck `shm.h`, `numa.h`, and the [local allocation policy](Architecture.md#local-network-storage).
+If new units instantiate the NNUE replica constructor, include the same
+specialization before use in both build paths. Prefer an upstream build
+switch if one becomes available. Confirm the runtime and artifact checks
+in `Scripts/validate.sh` still test the relevant behavior.
+
 ## Reconcile assets and consumers
 
 Check `EvalFileDefaultName` in `ThirdParty/Stockfish/src/evaluate.h`. If it

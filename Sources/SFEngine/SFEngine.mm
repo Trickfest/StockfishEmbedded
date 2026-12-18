@@ -136,19 +136,8 @@ bool startsWithEvalFileOption(const std::string& command) {
 #endif
 
 bool isSupportedNetworkPath(const std::string& path) {
-    bool previousWasSpace = false;
-    for (const unsigned char character : path) {
-        if (character == '\n' || character == '\r' || character == '\t')
-            return false;
-        if (character == ' ') {
-            if (previousWasSpace)
-                return false;
-            previousWasSpace = true;
-        } else {
-            previousWasSpace = false;
-        }
-    }
-    return !path.empty();
+    // EvalFile preserves internal whitespace, but it must still be one UCI line.
+    return !path.empty() && path.find_first_of("\r\n") == std::string::npos;
 }
 
 CommandValidation validateCommand(NSString* command,

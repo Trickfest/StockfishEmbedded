@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-18
+
+### Fixed
+
+- Preserve repeated spaces and tabs in local NNUE and Syzygy paths. An app
+  can now load a network from a folder with consecutive spaces. Tablebase
+  discovery uses the full directory name even if a shorter spelling exists.
+  Network URLs with line breaks are still rejected.
+
+### Changed
+
+- Refresh Stockfish to `84eda064146c63fa3b75464ad423d6bffce4d659`, 24 commits
+  after the 1.17.1 snapshot. This includes a Syzygy hash lookup correction,
+  endgame search improvements, and an evaluation fix for positions in check.
+- Use `nn-f12a5c2e781c.nnue` (138,360,528 bytes) as the default SFNNv20
+  network. Run `Scripts/download-nnue.sh` and update the app’s bundled file
+  when upgrading. The Swift and Objective-C APIs are unchanged.
+
 ## [1.17.1] - 2026-12-13
 
 ### Fixed

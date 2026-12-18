@@ -11,6 +11,12 @@ Inspect `info string StockfishEmbedded error` output. Confirm the URL is local,
 the file is readable, and its bytes match the documented network. A renamed old
 model is not a compatible new model. Keep the file unchanged until shutdown.
 
+If a path works in a development build but fails in a renamed app, use
+1.18.0 or later for repeated spaces and tabs. Pass the original file URL.
+For `SyzygyPath`, send the directory path as plain text on one line, without
+shell quoting or percent encoding. Check the engine's table count before
+searching and the `tbhits` value in a known tablebase position.
+
 ## Startup returned but no move arrives
 
 `start()` is not a readiness promise. Send `uci`, wait for `uciok`, send

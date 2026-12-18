@@ -61,6 +61,15 @@ preflight, source lists, and build definitions. Preserve stream redirection,
 fake argv handling, ownership guards, callback ordering, and suspend/resume.
 The startup-parity XCTest helps detect initialization drift.
 
+Compare upstream `src/ucioption.cpp` with `Sources/SFEngine/StockfishOptions.cpp`.
+If upstream changes, refresh the adapter from that revision, keep the GPL
+notices, and preserve path handling for `EvalFile` and `SyzygyPath` in
+`OptionsMap::setoption`. If upstream now preserves paths, restore the upstream
+unit in SwiftPM and both Xcode targets and remove the adapter and its guard.
+Otherwise update the SHA-256 for the reviewed upstream file in
+`Scripts/validate.sh`. The guard also checks for any differences outside the
+adapted function. Run the [path regressions](Testing.md#package-tests).
+
 Recheck `shm.h`, `numa.h`, and the [local allocation policy](Architecture.md#local-network-storage).
 If new units instantiate the NNUE replica constructor, include the same
 specialization before use in both build paths. Prefer an upstream build

@@ -69,8 +69,9 @@ shown by SwiftChessDemo.
 ## Runtime assets
 
 `SFEngine.defaultNetworkFileName` identifies the default network. Version
-1.17.1 uses the same `nn-6abd563d6cfa.nnue` SFNNv20 weights as 1.17.0.
-The engine uses local memory rather than sharing weights between processes.
+1.18.0 uses the updated SFNNv20 weights in `nn-f12a5c2e781c.nnue`.
+Network and Syzygy paths preserve repeated spaces and tabs. Line breaks are
+invalid. The engine keeps the weights in process-local memory.
 Bundle the matching file when upgrading and keep it accessible and unchanged
 until the engine stops. The external file loader checks format compatibility.
 If a file is missing or incompatible, startup reports an

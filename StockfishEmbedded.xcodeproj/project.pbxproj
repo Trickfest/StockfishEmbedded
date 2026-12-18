@@ -17,7 +17,7 @@
 		A1F000000000000000000300 /* memory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000200 /* memory.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000301 /* thread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000201 /* thread.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000302 /* timeman.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000202 /* timeman.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
-		A1F000000000000000000303 /* ucioption.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000203 /* ucioption.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+		A1F000000000000000000303 /* StockfishOptions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000203 /* StockfishOptions.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000304 /* network.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000204 /* network.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000305 /* nnue_accumulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000205 /* nnue_accumulator.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000306 /* k32h3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000206 /* k32h3.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
@@ -45,7 +45,7 @@
 		A1F000000000000000000380 /* memory.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000200 /* memory.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000381 /* thread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000201 /* thread.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000382 /* timeman.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000202 /* timeman.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
-		A1F000000000000000000383 /* ucioption.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000203 /* ucioption.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
+		A1F000000000000000000383 /* StockfishOptions.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000203 /* StockfishOptions.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000384 /* network.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000204 /* network.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000385 /* nnue_accumulator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000205 /* nnue_accumulator.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
 		A1F000000000000000000386 /* k32h3.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A1F000000000000000000206 /* k32h3.cpp */; settings = {COMPILER_FLAGS = "-w"; }; };
@@ -148,7 +148,7 @@
 		A1F000000000000000000200 /* memory.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = memory.cpp; sourceTree = "<group>"; };
 		A1F000000000000000000201 /* thread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = thread.cpp; sourceTree = "<group>"; };
 		A1F000000000000000000202 /* timeman.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = timeman.cpp; sourceTree = "<group>"; };
-		A1F000000000000000000203 /* ucioption.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ucioption.cpp; sourceTree = "<group>"; };
+		A1F000000000000000000203 /* StockfishOptions.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = StockfishOptions.cpp; sourceTree = "<group>"; };
 		A1F000000000000000000204 /* network.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = network.cpp; sourceTree = "<group>"; };
 		A1F000000000000000000205 /* nnue_accumulator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nnue_accumulator.cpp; sourceTree = "<group>"; };
 		A1F000000000000000000206 /* k32h3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = k32h3.cpp; sourceTree = "<group>"; };
@@ -289,6 +289,7 @@
 				A1F000000000000000000100 /* SFEngine.h */,
 				A1F000000000000000000101 /* SFEngine.mm */,
 				A1F000000000000000000102 /* EmbeddedUCI.cpp */,
+				A1F000000000000000000203 /* StockfishOptions.cpp */,
 				A1F000000000000000000103 /* EmbeddedUCI.hpp */,
 				A1F000000000000000000104 /* CommandStream.hpp */,
 				A1F000000000000000000105 /* ThreadSafeQueue.hpp */,
@@ -319,7 +320,6 @@
 				A1F000000000000000000200 /* memory.cpp */,
 				A1F000000000000000000201 /* thread.cpp */,
 				A1F000000000000000000202 /* timeman.cpp */,
-				A1F000000000000000000203 /* ucioption.cpp */,
 				A1F000000000000000000209 /* misc.cpp */,
 				A1F00000000000000000020A /* bitboard.cpp */,
 				A1F000000000000000000217 /* attacks.cpp */,
@@ -633,7 +633,7 @@
 				A1F000000000000000000300 /* memory.cpp in Sources */,
 				A1F000000000000000000301 /* thread.cpp in Sources */,
 				A1F000000000000000000302 /* timeman.cpp in Sources */,
-				A1F000000000000000000303 /* ucioption.cpp in Sources */,
+				A1F000000000000000000303 /* StockfishOptions.cpp in Sources */,
 				A1F000000000000000000304 /* network.cpp in Sources */,
 				A1F000000000000000000305 /* nnue_accumulator.cpp in Sources */,
 				A1F000000000000000000306 /* k32h3.cpp in Sources */,
@@ -667,7 +667,7 @@
 				A1F000000000000000000380 /* memory.cpp in Sources */,
 				A1F000000000000000000381 /* thread.cpp in Sources */,
 				A1F000000000000000000382 /* timeman.cpp in Sources */,
-				A1F000000000000000000383 /* ucioption.cpp in Sources */,
+				A1F000000000000000000383 /* StockfishOptions.cpp in Sources */,
 				A1F000000000000000000384 /* network.cpp in Sources */,
 				A1F000000000000000000385 /* nnue_accumulator.cpp in Sources */,
 				A1F000000000000000000386 /* k32h3.cpp in Sources */,

@@ -46,6 +46,7 @@ typedef void (^NS_SWIFT_SENDABLE SFLineHandler)(NSString *line);
 
 /// Creates an engine that loads its NNUE network from a caller-provided local
 /// file URL. SwiftPM clients must use this initializer before calling `start`.
+/// The path may include spaces and tabs. Line breaks are rejected.
 ///
 /// Network compatibility is checked on the engine's background thread when
 /// `start` is called. A missing, unreadable, or incompatible file reports an

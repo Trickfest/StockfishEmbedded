@@ -120,7 +120,7 @@ private func negotiate(_ engine: SFEngine, sink: PackageLineSink) throws {
 struct SFEnginePackageRuntimeTests {
     @Test
     func defaultNetworkMatchesVendoredSnapshot() {
-        #expect(SFEngine.defaultNetworkFileName == "nn-6abd563d6cfa.nnue")
+        #expect(SFEngine.defaultNetworkFileName == "nn-f12a5c2e781c.nnue")
     }
 
     @Test
@@ -135,6 +135,85 @@ struct SFEnginePackageRuntimeTests {
         engine.stop()
 
         #expect(line != nil)
+    }
+
+    @Test
+    func networkURLsRejectLineBreaks() {
+        for separator in ["\n", "\r"] {
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent("unsafe\(separator)name.nnue")
+            let sink = PackageLineSink()
+            let engine = SFEngine(networkFileURL: file) { sink.append($0) }
+            engine.start()
+            defer { engine.stop() }
+            #expect(sink.wait(timeout: 5) { $0.contains("network path contains unsupported whitespace") } != nil)
+            #expect(!sink.allLines().contains("uciok"))
+        }
+    }
+
+    @Test(.enabled(if: localNetworkURL != nil, "Requires the local NNUE network"))
+    func networkPathPreservesWhitespaceThroughSearch() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let folder = root.appendingPathComponent("My  Chess App", isDirectory: true)
+        try files.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: root) }
+        let network = folder.appendingPathComponent("My\tweights copy.nnue")
+        try files.copyItem(at: #require(localNetworkURL), to: network)
+
+        let sink = PackageLineSink()
+        let engine = SFEngine(networkFileURL: network) { sink.append($0) }
+        defer { engine.stop() }
+        engine.start()
+        engine.sendCommand("uci")
+        let handshake = sink.wait(timeout: packageStartupTimeout) {
+            $0 == "uciok" || $0.contains("StockfishEmbedded error")
+        }
+        try #require(handshake == "uciok")
+        engine.sendCommand("isready")
+        _ = try #require(sink.wait(timeout: 10) { $0 == "readyok" })
+        engine.sendCommand("position fen 7k/8/5KQ1/8/8/8/8/8 w - - 0 1")
+        engine.sendCommand("go depth 6")
+        let bestMove = sink.wait(timeout: 15) { $0.hasPrefix("bestmove ") }
+        #expect(bestMove?.split(separator: " ").dropFirst().first == "g6g7")
+        #expect(sink.allLines().contains { $0.contains("NNUE evaluation using \(network.path) (") })
+    }
+
+    @Test(.enabled(if: localNetworkURL != nil, "Requires the local NNUE network"))
+    func syzygyPathPreservesRepeatedSpaces() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let tables = root.appendingPathComponent("My  Tables", isDirectory: true)
+        try files.createDirectory(at: tables, withIntermediateDirectories: true)
+        defer { try? files.removeItem(at: root) }
+        // Stockfish counts files at discovery and maps them only when probing.
+        // Run an actual search only when supplied with real KQvK tables.
+        let fixture = ProcessInfo.processInfo.environment["STOCKFISH_SYZYGY_FIXTURE_DIR"]
+        for name in ["KQvK.rtbw", "KQvK.rtbz"] {
+            let target = tables.appendingPathComponent(name)
+            if let fixture {
+                try files.copyItem(at: URL(fileURLWithPath: fixture).appendingPathComponent(name), to: target)
+            } else {
+                try Data().write(to: target)
+            }
+        }
+        let sink = PackageLineSink()
+        let engine = SFEngine(networkFileURL: try #require(localNetworkURL)) { sink.append($0) }
+        defer { engine.stop() }
+        engine.start()
+        try negotiate(engine, sink: sink)
+        let index = sink.lineCount
+        engine.sendCommand("setoption name syzygypath value \(tables.path)")
+        engine.sendCommand("isready")
+        _ = try #require(sink.wait(timeout: 10, after: index) { $0 == "readyok" })
+        try #require(sink.allLines().dropFirst(index).contains { $0.contains("Found 1 WDL and 1 DTZ") })
+        if fixture != nil {
+            let search = sink.lineCount
+            engine.sendCommand("position fen 6k1/8/8/8/8/8/8/6KQ w - - 0 1")
+            engine.sendCommand("go depth 1")
+            _ = try #require(sink.wait(timeout: 10, after: search) { $0.hasPrefix("bestmove ") })
+            let info = sink.allLines().dropFirst(search)
+            #expect(info.contains { $0.range(of: #"\btbhits [1-9][0-9]*\b"#, options: .regularExpression) != nil })
+        }
     }
 
     @Test

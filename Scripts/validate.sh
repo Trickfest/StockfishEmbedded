@@ -7,6 +7,20 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 Scripts/download-nnue.sh
 
+# SwiftPM and Xcode build the path-aware version of this translation unit.
+# Require a fresh review of the parser on upstream changes, and disallow
+# unrelated differences elsewhere in the file.
+options_source=ThirdParty/Stockfish/src/ucioption.cpp
+options_adapter=Sources/SFEngine/StockfishOptions.cpp
+if [[ "$(shasum -a 256 "$options_source" | awk '{print $1}')" != \
+      2db44584cb35c6e7602f143d48683d8c8a3840abd7d795cb09f016e34e2c36d9 ]] ||
+  ! diff -u <(sed '/^void OptionsMap::setoption(/,/^}/d' "$options_source") \
+            <(sed '1,/^\/\/ Only OptionsMap::setoption differs\./d; /^void OptionsMap::setoption(/,/^}/d' "$options_adapter"); then
+  printf 'Reconcile %s with %s as described in Docs/UpdatingStockfish.md.\n' \
+    "$options_adapter" "$options_source" >&2
+  exit 1
+fi
+
 # A sandbox denial would also produce "Local memory" at runtime. Reject the
 # Unix directory probe in the product itself, even on hosts that deny access.
 check_local_network() {

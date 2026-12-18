@@ -37,7 +37,7 @@ For a manifest-based client, add these entries to its existing manifest:
 dependencies: [
     .package(
         url: "https://github.com/Trickfest/StockfishEmbedded.git",
-        from: "1.17.1"
+        from: "1.18.0"
     ),
 ],
 targets: [
@@ -50,7 +50,7 @@ targets: [
 ]
 ```
 
-This example sets 1.17.1 as the minimum version. Use the network filename and
+This example sets 1.18.0 as the minimum version. Use the network filename and
 setup instructions that match your resolved package version.
 
 ## Quick start with Swift Package Manager
@@ -59,7 +59,7 @@ setup instructions that match your resolved package version.
 
 NNUE stands for *Efficiently Updatable Neural Network*. It is the data
 Stockfish uses to evaluate chess positions, not another executable. This
-snapshot defaults to `nn-6abd563d6cfa.nnue` (138,360,528 bytes, roughly 132 MiB).
+snapshot defaults to `nn-f12a5c2e781c.nnue` (138,360,528 bytes, roughly 132 MiB).
 
 From a repository clone, run:
 
@@ -73,15 +73,15 @@ directly:
 
 ```sh
 curl --proto '=https' --tlsv1.2 --location --fail --show-error \
-  https://tests.stockfishchess.org/api/nn/nn-6abd563d6cfa.nnue \
-  --output nn-6abd563d6cfa.nnue
-shasum -a 256 nn-6abd563d6cfa.nnue
+  https://tests.stockfishchess.org/api/nn/nn-f12a5c2e781c.nnue \
+  --output nn-f12a5c2e781c.nnue
+shasum -a 256 nn-f12a5c2e781c.nnue
 ```
 
 Compare the result with the expected SHA-256:
 
 ```text
-6abd563d6cfaffd0d648c21bfd0417a90984907ea824c45cf21da6d211a708df
+f12a5c2e781cc2a11751a2773ecf4be9eb5e83b0c6512e03df6b971bda76c982
 ```
 
 Drag the verified file into your app project, enable the app target's
@@ -145,23 +145,27 @@ SwiftChessDemo's engine providers for a fuller lifecycle.
 The app owns the network's local file URL and must keep that file accessible
 and unchanged until the engine stops. It may bundle the verified file or store
 it in an app-owned Application Support or cache directory. If using a cache,
-ensure the file remains available throughout the engine session. The path must
-be representable as one safe UCI option line. Package startup checks
-compatibility using Stockfish's own loader before
-entering the UCI loop; a missing or incompatible file reports an
+ensure the file remains available throughout the engine session.
+
+Version 1.18.0 preserves repeated spaces and tabs in network and Syzygy
+paths. Pass a local file URL directly and use the unquoted directory path
+for the SyzygyPath option. Each path must fit on one UCI line. Package
+startup checks compatibility with Stockfish's own loader before entering
+the UCI loop. A missing or incompatible file reports an
 `info string StockfishEmbedded error` line without terminating the host app.
 
 When upgrading, bundle the file named by `SFEngine.defaultNetworkFileName` to
-use the release's tuned weights. Version 1.17.0 updates those weights within
-the SFNNv20 format used by 1.16.0. An explicit caller-supplied file is checked
-for format compatibility by Stockfish's parser. Files from SFNNv18, SFNNv17,
+use the release's tuned weights. Version 1.18.0 uses
+`nn-f12a5c2e781c.nnue`, with new weights in the same SFNNv20 format as 1.17.x.
+Stockfish’s parser checks explicit caller-supplied files for format
+compatibility. Files from SFNNv18, SFNNv17,
 and earlier layouts fail that check. The legacy Xcode static-library targets
 embed the default network at build time. See [network setup](Resources/NNUE/README.md)
 and [legacy integration](PROJECT_INTEGRATION.md).
 
 Starting with 1.17.1, the engine keeps the loaded network in process-local
 memory. It no longer probes a shared temporary directory or opens a local
-socket to share weights with other processes. The 1.17.0 network is unchanged.
+socket to share weights with other processes.
 
 ## Lifecycle and threading
 
@@ -222,7 +226,7 @@ deferred; local validation remains the required evidence.
 - [Updating Stockfish](Docs/UpdatingStockfish.md): maintainer update procedure.
 - [Changelog](CHANGELOG.md): package change history.
 
-Current vendored upstream commit: `feb944e2d7a5549e46a7fa741422e2729b4be706`.
+Current vendored upstream commit: `84eda064146c63fa3b75464ad423d6bffce4d659`.
 Upstream sources remain unmodified; wrapper code lives outside
 `ThirdParty/Stockfish`. The DocC catalog at
 `Sources/SFEngine/SFEngine.docc` documents the public SwiftPM API.

@@ -96,12 +96,16 @@ preserving the repo-specific stream redirection, fake `argv`, and embedded
 entry point. This shim intentionally mimics Stockfish `main()` before calling
 `UCIEngine::loop()`.
 
+Compare the path-aware copy in `Sources/SFEngine/StockfishOptions.cpp` with
+upstream `src/ucioption.cpp`. Follow `Docs/UpdatingStockfish.md` to carry the
+file-path change forward and refresh the validation digest when needed.
+
 5. Check whether Stockfish changed its required NNUE files:
 ```
 rg -n 'EvalFileDefaultName|nn-[a-f0-9]+\.nnue' ThirdParty/Stockfish/src
 ```
-The current vendored snapshot is `feb944e2d7a5549e46a7fa741422e2729b4be706`
-and defaults to `nn-6abd563d6cfa.nnue` (SFNNv20).
+The current vendored snapshot is `84eda064146c63fa3b75464ad423d6bffce4d659`
+and defaults to `nn-f12a5c2e781c.nnue` (SFNNv20).
 Download any new required nets into `Resources/NNUE/`,
 delete obsolete local `.nnue` files that are no longer referenced by the
 current Stockfish snapshot, and update this file, `README.md`, and

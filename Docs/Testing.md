@@ -60,6 +60,17 @@ running. The tests use only local copies of these fixtures.
 Their `.enabled` conditions make absent asset-dependent cases visible as skips;
 unconfigured and corrupt-network checks still run without a downloaded model.
 
+The network regression checks the engine's reported filename and a mate in
+one from a path with consecutive spaces and a tab. A separate test rejects
+line breaks. The Syzygy regression checks discovery in a directory with
+consecutive spaces using empty files as markers, without probing them.
+To require an actual tablebase hit as well, supply a directory containing
+valid `KQvK.rtbw` and `KQvK.rtbz` files.
+
+```sh
+STOCKFISH_SYZYGY_FIXTURE_DIR=/path/to/tables swift test --filter syzygyPathPreservesRepeatedSpaces
+```
+
 ## Legacy Xcode tests and smoke
 
 Run `Scripts/download-nnue.sh` first. The legacy targets embed that file.

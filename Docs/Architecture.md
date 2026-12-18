@@ -55,6 +55,12 @@ rejected. The logger is process-static and does not fit per-session streams.
 SwiftPM also rejects raw EvalFile changes: the initializer fixes the network
 path and Stockfish's loader preflights compatibility before entering the loop.
 
+The Apple builds compile `Sources/SFEngine/StockfishOptions.cpp` for UCI
+options. Tokenizing and rejoining a filename would turn consecutive spaces
+into one space. For `EvalFile` and `SyzygyPath`, the parser reads the rest of
+the line after the separator. Lookup remains case-insensitive. Other options
+retain the upstream tokenization and validation rules.
+
 SwiftPM defines `NNUE_EMBEDDING_OFF` and expects a caller-owned network URL.
 Calling `start()` without the external-network initializer is rejected in a
 SwiftPM build. The default initializer remains available for legacy Xcode
